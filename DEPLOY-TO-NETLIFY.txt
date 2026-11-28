@@ -1,0 +1,23 @@
+GALACTIC REPUBLIC — NETLIFY DEPLOY
+
+This is a Vite + React site. netlify.toml configures the build and SPA fallback.
+
+1. Sign in to Netlify: https://app.netlify.com/
+2. Add new project / import the project, preferably from a Git repository.
+   For a quick manual deployment, Netlify's Drop workflow can also accept a
+   project folder while signed in and detect/build supported frameworks.
+3. Build command: npm run build
+4. Publish directory: dist
+5. Add these environment variables if not already supplied during build:
+   VITE_SUPABASE_URL
+   VITE_SUPABASE_ANON_KEY
+   (Use the values from your project's existing .env file.)
+6. Deploy and test the public link in a private/incognito window and on another device.
+
+IMPORTANT SECURITY NOTE:
+The current app uses a client-side admin password check. A password embedded in
+browser code is not secure against someone inspecting the deployed app. Rotate
+that password and consider moving admin authentication to Supabase Auth with
+server-side authorization/RLS before treating the admin panel as secure.
+
+The .env file is excluded from git by .gitignore. Do not commit secret keys.

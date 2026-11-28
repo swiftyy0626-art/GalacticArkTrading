@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-bg-image: url('');
+  --app-bg-color: radial-gradient(circle at 18% 18%, #0e7490 0%, #0f172a 45%, #020617 100%);
+  --app-bg-tint: rgba(2, 6, 23, 0.45);
+
+  --glass-bg: rgba(15, 23, 42, 0.42);
+  --glass-bg-hover: rgba(15, 23, 42, 0.56);
+  --glass-blur: 22px;
+  --glass-border-top: rgba(255, 255, 255, 0.44);
+  --glass-border-edge: rgba(255, 255, 255, 0.16);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(56, 189, 248, 0.11) 100%);
+  --glass-stat-bg: rgba(255, 255, 255, 0.07);
+  --glass-text-primary: #f8fafc;
+  --glass-text-secondary: #cbd5e1;
+  --glass-text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--glass-text-primary);
+  margin: 0;
+  overflow-x: hidden;
+  transition: color 0.25s ease;
+}
+
+.font-mono-invoice {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#bg-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--app-bg-image), var(--app-bg-color);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background-image 0.3s ease;
+}
+
+#bg-tint-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--app-bg-tint);
+  pointer-events: none;
+  transition: background 0.2s ease;
+}
+
+.liquid-header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  border-bottom: 1px solid var(--glass-border-edge);
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.16);
+}
+
+.liquid-glass-surface {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  border: 1px solid var(--glass-border-edge);
+  border-top: 1px solid var(--glass-border-top);
+  border-left: 1px solid var(--glass-border-top);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.34), inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.liquid-glass-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glass-sheen);
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.liquid-glass-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.creature-card {
+  border-radius: 20px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.creature-card:hover {
+  transform: translateY(-3px);
+  background: var(--glass-bg-hover);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.glass-stat-cell {
+  background: var(--glass-stat-bg);
+  border: 1px solid var(--glass-border-edge);
+  border-radius: 11px;
+  padding: 6px 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.liquid-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid var(--glass-border-edge);
+  border-top-color: var(--glass-border-top);
+  color: var(--glass-text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: all 0.18s ease;
+}
+
+.liquid-pill:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.liquid-pill-active {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0084a8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 132, 168, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.liquid-secondary-btn {
+  background: var(--glass-stat-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border-edge);
+  border-top-color: var(--glass-border-top);
+  color: var(--glass-text-primary);
+  transition: all 0.18s ease;
+}
+
+.liquid-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.liquid-primary-btn {
+  background: linear-gradient(135deg, #0284c7 0%, #0084a8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 132, 168, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transition: all 0.18s ease;
+}
+
+.liquid-primary-btn:hover:not(:disabled) {
+  filter: brightness(1.09);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+.liquid-primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.liquid-danger-btn {
+  background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(159, 18, 57, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transition: all 0.18s ease;
+}
+
+.liquid-danger-btn:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+
+.text-glass-primary {
+  color: var(--glass-text-primary);
+}
+.text-glass-secondary {
+  color: var(--glass-text-secondary);
+}
+.text-glass-muted {
+  color: var(--glass-text-muted);
+}
+
+.brand-title-gradient {
+  background: linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(34, 211, 238, 0.25));
+}
+
+.admin-field {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--glass-text-primary);
+  font-size: 0.8125rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.admin-field::placeholder {
+  color: var(--glass-text-muted);
+  opacity: 0.8;
+}
+
+.admin-field:focus {
+  border-color: rgba(56, 189, 248, 0.7);
+}
+
+textarea.admin-field {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Hide scrollbar for clean pill rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

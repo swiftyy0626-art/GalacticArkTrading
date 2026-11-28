@@ -1,0 +1,13 @@
+GALACTIC REPUBLIC - CLOUDFLARE PAGES
+
+This is a Vite/React source project, not a direct-upload static folder.
+
+Deploy using Git integration:
+1. Upload these project files to a GitHub repository (do not upload node_modules or .env).
+2. In Cloudflare dashboard, open Workers & Pages > Create > Pages > Connect to Git.
+3. Select the repository.
+4. Build command: npm run build
+5. Build output directory: dist
+6. Deploy.
+
+Direct asset upload does not compile TypeScript/React/Vite source files.
